@@ -1,0 +1,188 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{siunitx}
+\usepackage{hyperref}
+
+\sisetup{output-decimal-marker={,}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Fiches d'exercices pour Maximilien (11)}
+\fancyhead[R]{Matteo Dubresson}
+\fancyfoot[C]{\thepage}
+
+\title{Fiche d'exercices \\ pour Maximilien (11)}
+\date{06/12/2026}
+\author{}
+
+\titlespacing*{\subsection}{0pt}{5ex plus 0.5ex minus 0.2ex}{1.5ex plus 0.2ex}
+
+
+\begin{document}
+
+\maketitle
+\subsection*{Exercice 1 :}
+\begin{enumerate}
+    \item Déterminer deux entiers naturels $a$ et $b$ sachant que leur PGCD est 9 et leur somme 72.
+    \item Déterminer à l'aide de l'algorithme d'Euclide $d = \text{PGCD}(588\,;\, 252)$.
+    \item En déduire un couple d'entiers relatifs $(u\,;\, v)$ tel que :
+    \[
+        588u + 252v = d.
+    \]
+    \item Déterminer $\text{PGCD}(103\,;\, 47)$ et en déduire l'inverse de $47$ modulo $103$.
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection*{Exercice 2 :}
+Soit $n$ un entier naturel. On pose $a = 5n + 3$ et $b = 2n + 1$.
+\begin{enumerate}
+    \item Calculer $2a - 5b$.
+    \item En déduire que les entiers $a$ et $b$ sont premiers entre eux pour tout entier naturel $n$.
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection*{Exercice 3 :}
+Soit $n$ un entier relatif. On pose $a = 3n + 7$ et $b = n + 1$, et on note $d = \text{PGCD}(a\,;\, b)$.
+\begin{enumerate}
+    \item Montrer que $d$ divise $4$. Quelles sont alors les valeurs possibles pour $d$ ?
+    \item Déterminer $\text{PGCD}(3n + 7\,;\, n + 1)$ selon les valeurs de l'entier $n$.
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection*{Exercice 4 :}
+Déterminer tous les couples $(a\,;\, b)$ d'entiers naturels non nuls vérifiant le système suivant :
+\[
+    \begin{cases}
+        a + b = 120 \\
+        \text{PGCD}(a\,;\, b) = 15
+    \end{cases}
+\]
+
+%--------------------------------------------------
+\subsection*{Exercice 5 :}
+On considère l'équation $(E) : 17x - 12y = 5$, d'inconnue $(x\,;\, y) \in \mathbb{Z}^2$.
+\begin{enumerate}
+    \item Justifier que l'équation $(E)$ admet au moins une solution dans $\mathbb{Z}^2$.
+    \item Déterminer une solution particulière $(x_0\,;\, y_0)$ de $(E)$ à l'aide de l'algorithme d'Euclide.
+    \item Résoudre complètement l'équation $(E)$ dans $\mathbb{Z}^2$.
+\end{enumerate}
+
+
+\subsection*{Exercice : lien entre l'algèbre complexe et l'arithmétique}
+
+\noindent\textbf{\large Partie A : Entiers de Gauss et PGCD}
+\vspace{0.2cm}
+
+On appelle \emph{entier de Gauss} tout nombre complexe de la forme $z = a + \text{i}b$, où $a$ et $b$ sont des entiers relatifs. On note $\mathbb{Z}[\text{i}]$ l'ensemble des entiers de Gauss. \\
+Pour tout $z = a + \text{i}b \in \mathbb{Z}[\text{i}]$, on note $N(z) = |z|^2 = a^2 + b^2$ sa norme algébrique.
+
+\begin{enumerate}
+    \item \textbf{Propriétés de la norme}
+    \begin{enumerate}
+        \item Montrer que pour tout $z \in \mathbb{Z}[\text{i}]$, $N(z)$ est un entier naturel.
+        \item Montrer que pour tous $z, z' \in \mathbb{Z}[\text{i}]$, $N(z \times z') = N(z) \times N(z')$.
+        \item En déduire que si deux entiers naturels $m$ et $n$ sont chacun la somme de deux carrés d'entiers, alors leur produit $m \times n$ est aussi la somme de deux carrés d'entiers. Illustrer avec $m = 13$ et $n = 29$.
+    \end{enumerate}
+
+    \item \textbf{Application au PGCD et au théorème de Bézout} \\
+    Soient $a$ et $b$ deux entiers relatifs non tous deux nuls, et $z = a + \text{i}b \in \mathbb{Z}[\text{i}]$. On note $d = \text{PGCD}(a\,;\, b)$.
+    \begin{enumerate}
+        \item Montrer que $d^2$ divise $N(z)$.
+        \item On suppose dans cette question que $z = (3 + 2\text{i})(5 - \text{i})$. Calculer $a$, $b$, et vérifier la propriété précédente.
+        \item On revient au cas général où $d = \text{PGCD}(a\,;\, b)$. Montrer qu'il existe deux entiers de Gauss $u_0$ et $v_0$ tels que :
+        \[
+            a u_0 + b v_0 = d.
+        \]
+        \item Réciproquement, s'il existe deux entiers de Gauss $z_1 = x_1 + \text{i}y_1$ et $z_2 = x_2 + \text{i}y_2$ tels que $a z_1 + b z_2 = 1$, montrer en identifiant les parties réelles que $a$ et $b$ sont premiers entre eux.
+    \end{enumerate}
+\end{enumerate}
+
+%==================================================
+\vspace{0.5cm}
+\noindent\textbf{\large Partie B : Racines de l'unité et PGCD}
+\vspace{0.2cm}
+
+Pour tout entier naturel non nul $n$, on note $\mathbb{U}_n$ l'ensemble des racines $n$-ièmes de l'unité, c'est-à-dire l'ensemble des nombres complexes $z$ tels que $z^n = 1$.
+
+\begin{enumerate}
+    \item Soient $p$ et $q$ deux entiers naturels non nuls. On note $d = \text{PGCD}(p\,;\, q)$.
+    \begin{enumerate}
+        \item Montrer que si $z \in \mathbb{U}_d$, alors $z \in \mathbb{U}_p \cap \mathbb{U}_q$.
+        \item À l'aide du théorème de Bézout, montrer réciproquement que si $z \in \mathbb{U}_p \cap \mathbb{U}_q$, alors $z \in \mathbb{U}_d$.
+        \item Conclure que $\mathbb{U}_p \cap \mathbb{U}_q = \mathbb{U}_{\text{PGCD}(p\,;\, q)}$.
+    \end{enumerate}
+    \item Déterminer l'ensemble des nombres complexes $z$ vérifiant simultanément $z^{18} = 1$ et $z^{24} = 1$.
+\end{enumerate}
+
+%==================================================
+\newpage
+\begin{center}
+    {\LARGE \textbf{Éléments de correction}}
+\end{center}
+\hrule
+\vspace{0.3cm}
+
+\noindent\textbf{Correction de la Partie A}
+\begin{enumerate}
+    \item \begin{enumerate}
+        \item Comme $a, b \in \mathbb{Z}$, $a^2$ et $b^2$ sont des entiers naturels, donc leur somme $N(z) = a^2 + b^2 \in \mathbb{N}$.
+        \item $N(z \times z') = |z \times z'|^2 = (|z| \times |z'|)^2 = |z|^2 \times |z'|^2 = N(z) \times N(z')$.
+        \item Si $m = a^2 + b^2$ et $n = c^2 + d^2$, en posant $z = a + \text{i}b$ et $z' = c + \text{i}d$, on a $m = N(z)$ et $n = N(z')$. \\
+        Or $z z' = (ac - bd) + \text{i}(ad + bc) \in \mathbb{Z}[\text{i}]$, donc :
+        \[
+            m \times n = N(z z') = (ac - bd)^2 + (ad + bc)^2.
+        \]
+        Pour $m = 13 = 3^2 + 2^2$ ($z = 3 + 2\text{i}$) et $n = 29 = 5^2 + 2^2$ ($z' = 5 + 2\text{i}$) : \\
+        $z z' = (3 + 2\text{i})(5 + 2\text{i}) = 15 - 4 + \text{i}(6 + 10) = 11 + 16\text{i}$. \\
+        Ainsi $13 \times 29 = 377 = 11^2 + 16^2 = 121 + 256$.
+    \end{enumerate}
+
+    \item \begin{enumerate}
+        \item $d = \text{PGCD}(a\,;\, b)$, donc $d$ divise $a$ et $b$ : il existe $a', b' \in \mathbb{Z}$ tels que $a = da'$ et $b = db'$. \\
+        Alors $N(z) = a^2 + b^2 = d^2(a'^2 + b'^2)$. Comme $a'^2 + b'^2 \in \mathbb{N}$, $d^2$ divise bien $N(z)$.
+        \item $z = (3 + 2\text{i})(5 - \text{i}) = 15 + 2 + \text{i}(-3 + 10) = 17 + 7\text{i}$, donc $a = 17$ et $b = 7$. \\
+        On a $d = \text{PGCD}(17\,;\, 7) = 1$, et $1^2 = 1$ divise bien $N(z) = 17^2 + 7^2 = 338$.
+        \item D'après le théorème de Bézout dans $\mathbb{Z}$, il existe $(u\,;\, v) \in \mathbb{Z}^2$ tel que $au + bv = d$. Comme $\mathbb{Z} \subset \mathbb{Z}[\text{i}]$, il suffit de prendre $u_0 = u + 0\text{i}$ et $v_0 = v + 0\text{i}$.
+        \item On développe $a(x_1 + \text{i}y_1) + b(x_2 + \text{i}y_2) = 1$, soit $(ax_1 + bx_2) + \text{i}(ay_1 + by_2) = 1 + 0\text{i}$. \\
+        Par unicité de l'écriture algébrique d'un nombre complexe, les parties réelles sont égales :
+        \[
+            ax_1 + bx_2 = 1.
+        \]
+        Comme $x_1, x_2 \in \mathbb{Z}$, d'après le théorème de Bézout, $\text{PGCD}(a\,;\, b) = 1$, donc $a$ et $b$ sont premiers entre eux.
+    \end{enumerate}
+\end{enumerate}
+
+%--------------------------------------------------
+\vspace{0.4cm}
+\noindent\textbf{Correction de la Partie B}
+\begin{enumerate}
+    \item \begin{enumerate}
+        \item Soit $z \in \mathbb{U}_d$, donc $z^d = 1$. Comme $d = \text{PGCD}(p\,;\, q)$, $d$ divise $p$ et $q$ : il existe $k_1, k_2 \in \mathbb{N}$ tels que $p = d k_1$ et $q = d k_2$. \\
+        Alors $z^p = (z^d)^{k_1} = 1^{k_1} = 1$ et $z^q = (z^d)^{k_2} = 1^{k_2} = 1$. Donc $z \in \mathbb{U}_p \cap \mathbb{U}_q$.
+        \item Soit $z \in \mathbb{U}_p \cap \mathbb{U}_q$, on a donc $z^p = 1$ et $z^q = 1$ (avec $z \neq 0$, donc les puissances négatives de $z$ sont bien définies). \\
+        D'après le théorème de Bézout, il existe $(u\,;\, v) \in \mathbb{Z}^2$ tel que $pu + qv = d$. Alors :
+        \[
+            z^d = z^{pu + qv} = (z^p)^u \times (z^q)^v = 1^u \times 1^v = 1.
+        \]
+        Ainsi $z \in \mathbb{U}_d$.
+        \item Par double inclusion, on obtient $\mathbb{U}_p \cap \mathbb{U}_q = \mathbb{U}_{\text{PGCD}(p\,;\, q)}$.
+    \end{enumerate}
+    \item L'ensemble recherché est $\mathbb{U}_{18} \cap \mathbb{U}_{24} = \mathbb{U}_{\text{PGCD}(18\,;\, 24)}$. \\
+    Or $\text{PGCD}(18\,;\, 24) = 6$, donc les solutions sont les racines $6$-ièmes de l'unité :
+    \[
+        \mathbb{U}_6 = \left\{ \text{e}^{\text{i}\frac{2k\pi}{6}} \;\middle|\; k \in \{0, 1, 2, 3, 4, 5\} \right\} = \left\{ 1,\; \text{e}^{\text{i}\frac{\pi}{3}},\; \text{e}^{\text{i}\frac{2\pi}{3}},\; -1,\; \text{e}^{-\text{i}\frac{2\pi}{3}},\; \text{e}^{-\text{i}\frac{\pi}{3}} \right\}.
+    \]
+\end{enumerate}
+
+
+\end{document}
